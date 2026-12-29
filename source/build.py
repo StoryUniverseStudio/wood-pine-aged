@@ -124,6 +124,14 @@ def over(m,name,g,look):
             z=T.nodes.new('ShaderNodeMapRange'); T.links.new(out,z.inputs[0]); [setattr(z.inputs[i+1],'default_value',e) for i,e in enumerate((.55,.95,*v))]; T.links.new(z.outputs[0],s)
 
 
+CUT_ENDS = (.70, .715, 1.03)   # the picture of the cut end is yellower than the boards, so this matches them. It is darker too, because cut ends soak up oil and dirt
+
+
+def match(m):
+    """Brings the cut end of the wood in line with the colour of the boards, before the ageing."""
+    T=m.node_tree; b=T.nodes['Principled BSDF']; l=b.inputs['Base Color'].links[0]; q=T.nodes.new('ShaderNodeMix'); q.data_type='RGBA'; q.blend_type='MULTIPLY'; q.name=q.label='Match the boards'; q.inputs[0].default_value=1.; q.inputs[7].default_value=(*CUT_ENDS,1); q.location=(b.location.x-260,b.location.y+260); T.links.new(l.from_socket,q.inputs[6]); T.links.new(q.outputs[2],b.inputs['Base Color'])
+
+
 def save(name):
     for m in bpy.data.materials: m.asset_mark(); m.use_fake_user = True
     bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, name + '.blend'), compress=True, relative_remap=True)
@@ -134,7 +142,7 @@ for end in ('', ' - 4K', ' - 1K'):
     if not os.path.exists(f): sys.exit(f'Missing Pine wood{end}.blend. Get it with asset_tool.py fetch wood-pine-aged')
     for name, look in LOOKS.items():
         with bpy.data.libraries.load(f, link=False) as (src, dst): dst.materials = ['Pine', 'Pine end grain']
-        wood, cut = dst.materials; unrepeat(wood, KNOTTY[name]); over(wood, name, g, look); over(cut, name + ' end grain', g, look)
+        wood, cut = dst.materials; unrepeat(wood, KNOTTY[name]); over(wood, name, g, look); match(cut); over(cut, name + ' end grain', g, look)
     for i in list(bpy.data.images):   # both looks use the same pictures
         base, dot, n = i.name.rpartition('.')
         if n.isdigit() and base in bpy.data.images: i.user_remap(bpy.data.images[base]); bpy.data.images.remove(i)

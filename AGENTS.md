@@ -18,6 +18,7 @@ material = dst.materials[0]
 - **UVs:** it reads a UV map called `UVMap`, where 1 unit is 1 metre.
 - **Optional point attributes, 0 to 1:** `wear`, `cavity`, `grime`, `weather`, `soot`.
 - **End grain:** each name also exists with ` end grain` on the end.
+- **The colour of cut ends** is matched to the boards by `CUT_ENDS` in `source/build.py`, before the ageing.
 - **Node groups:** `Wood age` does the ageing. `Varied grain` shuffles the wood and places the knots. Knot positions in the source picture are listed in `KNOTS` in `source/build.py`, so change them if you change the picture.
 - **Variation comes from Object Info > Random,** so it changes if an object is renamed.
 - **The pictures are linked** from [Pine wood](https://github.com/StoryUniverseStudio/wood-pine). Keep that folder beside this one.

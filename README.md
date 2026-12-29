@@ -100,4 +100,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** cut ends match the colour of the boards, and are a little darker. They were too yellow before
 - **1.0.0:** first version
