@@ -63,13 +63,9 @@ If your model has these point attributes, from 0 to 1, the material responds to 
 
 Made and tested in Blender 5.3 with Cycles. Older versions haven't been tested.
 
-## Rebuilding it
+## Changing the design
 
-`python3 asset-format/asset_tool.py fetch wood-pine-aged --build` gets everything needed, using [Asset format](https://github.com/StoryUniverseStudio/asset-format). Then, from this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -100,5 +96,6 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.2:** the script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The materials are the same
 - **1.0.1:** cut ends match the colour of the boards, and are a little darker. They were too yellow before
 - **1.0.0:** first version

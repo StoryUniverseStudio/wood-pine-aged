@@ -1,33 +1,68 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "wood-pine-aged",
   "title": "Aged pine",
   "description": "Old pine boards for Blender and Cycles: a worn floor, grey weathered siding, and wood that is grey outside and brown inside.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "material",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/wood-pine-aged",
-  "tags": [
-    "board",
-    "floor",
-    "pine",
-    "siding",
-    "timber",
-    "weathered",
-    "wood",
-    "worn"
-  ],
+  "tags": ["board", "floor", "pine", "siding", "timber", "weathered", "wood", "worn"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
-  "dependencies": {
-    "open": {
-      "StoryUniverseStudio/wood-pine": "1.0.2"
-    },
-    "build": {
-      "StoryUniverseStudio/wood-pine": "1.0.2"
-    }
+  "blender": {"tested": "5.3"},
+  "dependencies": {"open": {"StoryUniverseStudio/wood-pine": "1.0.2"}},
+  "interface": {
+    "offers": [
+      {
+        "name": "Half-weathered pine",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear", "weather"]
+      },
+      {
+        "name": "Half-weathered pine end grain",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear", "weather"]
+      },
+      {
+        "name": "Indoor pine",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      },
+      {
+        "name": "Indoor pine end grain",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      },
+      {
+        "name": "Weathered pine",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      },
+      {
+        "name": "Weathered pine end grain",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      },
+      {
+        "name": "Worn pine",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      },
+      {
+        "name": "Worn pine end grain",
+        "kind": "material",
+        "file": "Aged pine.blend",
+        "attributes": ["cavity", "grime", "rustrun", "soot", "stain", "wear"]
+      }
+    ],
+    "ready_made": [{"file": "Aged pine - 1K.blend", "level": "1K"}, {"file": "Aged pine - 4K.blend", "level": "4K"}]
   }
 }
