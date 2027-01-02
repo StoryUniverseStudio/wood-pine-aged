@@ -96,6 +96,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.3:** now lists Pine wood 1.0.3. The Blender files are the same
 - **1.0.2:** the script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The materials are the same
 - **1.0.1:** cut ends match the colour of the boards, and are a little darker. They were too yellow before
 - **1.0.0:** first version
